@@ -48,6 +48,8 @@ export function checkBrand(markdown) {
   const out = [];
   const add = (line, rule, message) => out.push({ line, level: 'error', rule, message });
   for (const [heading, rule] of Object.entries(BRAND)) table('', markdown, heading, rule, add);
+  const said = (rowsOf(markdown, 'In their own words') ?? []).filter((r) => !EMPTY.test(r.cells[0]) && !NO_SOURCE.test(r.cells[1] ?? ''));
+  if (!said.some((r) => /^none\b/i.test(r.cells[0])) && said.length < 3) add(1, 'voice', `In their own words: ${said.length} real sentences with their source, at least 3 (or "none" and why). See knowledge/13-how-people-say-it.md`);
   return out;
 }
 

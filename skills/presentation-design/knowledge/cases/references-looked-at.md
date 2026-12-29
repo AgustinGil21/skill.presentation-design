@@ -180,6 +180,47 @@ The change, seen, and one sentence.
 - [WHOOP](https://mobbin.com/screens/23dd4aaf-0efc-4c81-8aa9-af5e182694d4): for whoever wants to read: what it is, and why it matters.
 - [Google Gemini](https://mobbin.com/screens/8f8ec408-9667-4cad-aa44-9ebf5d2444b9): **weak**: three icons with three functions; the legal text weighs more than the idea.
 
+## How they say it
+
+Read only for the words, not for the drawing. What it adds up to: `../13-how-people-say-it.md`.
+
+- [Superhuman](https://mobbin.com/sites/sections/0ceebdca-4901-4940-897d-14fef921e803): the title is the action, with what you avoid at the end of the same sentence.
+- [Calendly](https://mobbin.com/sites/sections/9570fe25-8576-48b8-a118-25c7fd3e9ff2): small features carry only their name. Not everything needs a phrase.
+- [Granola](https://mobbin.com/sites/sections/b5fbc366-a6a7-49f4-be2f-48687b142318): subject and verb: works with, syncs with.
+- [Current](https://mobbin.com/sites/sections/36d06219-9c85-497c-9f88-c6aa12b1976d): explains why with *so* and *because*, inside the sentence.
+- [Origin](https://mobbin.com/sites/sections/03bfcd15-d27c-4a56-bc79-f4eecb51561b): ordinary verbs for ordinary problems: cancel, see, split.
+- [OpenPhone](https://mobbin.com/sites/sections/d5f2b5bf-68fc-4969-9ddd-bec83f7bf85a): the title is a slogan, but the last line of the text is what a person would say: you just scroll up.
+- [User Interviews](https://mobbin.com/sites/sections/2b42d8bf-46ca-40b1-bffd-260ff46eafb5): admits what is not included.
+- [Complex Law](https://mobbin.com/sites/sections/6015ee44-7efe-4e14-a89d-acf163f2d427): "tell us what happened": a lawyer who talks to somebody with a problem.
+- [Going](https://mobbin.com/sites/sections/f82297de-bf7d-499d-87a0-bdd26b2c0425): a small human detail in the text (even your parents' airport) in the place of an adjective.
+- [Farm Minerals](https://mobbin.com/sites/sections/82a675c9-a7cd-4930-9fb2-d94fcefe242f): questions as a farmer asks them, short and in the words of the trade.
+- [incident.io, founders](https://mobbin.com/sites/sections/67e11461-af20-4b7e-8e9a-8f0cdc669a8d): year, room and reason: a history that nobody else could tell.
+- [Tally](https://mobbin.com/sites/sections/10496d99-c569-4899-9d62-3a0b77c79234): who, when and why, without heroism.
+- [Patch, letter](https://mobbin.com/sites/sections/c0d0e236-a289-4cdc-8bfa-731de969cf49): tells a mistake of its own before what it sells.
+- [Mintlify](https://mobbin.com/sites/sections/fe7fdbb1-ab0a-4c97-92f1-942985a3127b): counts the attempts that failed.
+- [Yellowbird](https://mobbin.com/sites/sections/7cd8cf57-6df6-4826-a5d7-90cb75ab441f): begins in a backyard, with a date.
+- [Air](https://mobbin.com/sites/sections/072d07f5-fd42-47bb-9451-48ee7863411e): the problem is a file name that everybody has seen.
+- [Customer.io, quotes](https://mobbin.com/sites/sections/97fbd41c-4d64-4197-930b-f2a24fc65289): customers talk unevenly, with doubts and details. Do not polish them.
+- [Contractbook](https://mobbin.com/sites/sections/f2e68970-3d09-4ab0-b311-7a6769239606): one measured task instead of praise.
+- [Circle](https://mobbin.com/sites/sections/9bd8306b-a3b5-477b-8d01-08241feb3543): **avoid**: less of this, more of that. It would serve for any chat.
+- [Kastle](https://mobbin.com/sites/sections/a14eaef1-524c-4927-bc6f-ab54dd2aecff): **avoid**: from A to B, X not Y, and four verbs in a row: three shapes in two lines.
+- [Wabi](https://mobbin.com/sites/sections/3402c842-8707-452b-83d2-322322dd3885): **avoid**: beats with full stops, and "all in one place".
+- [Trawelt](https://mobbin.com/sites/sections/629aae31-4a94-46df-a97f-3180a6ae22e0): **avoid**: a metaphor of an expedition; at the end you do not know what they do.
+- [Klarna](https://mobbin.com/sites/sections/572fc6e4-c2cc-403f-aab6-e24d313f439e): **avoid**: two pairs of adjectives. That a large brand writes it does not make it good.
+- [Apple, business](https://mobbin.com/sites/sections/ddeb2a0c-4912-4ac2-b2b3-8f84cdceaa62): **avoid copying**: it works because it is Apple. In another brand it is an echo.
+- [Eat Hungry Tiger](https://mobbin.com/sites/sections/0a65ae4c-404c-4d2d-bc70-bef248345510): **avoid**: denies what nobody said in order to affirm.
+- [Midday](https://mobbin.com/sites/sections/1066980e-92c0-4746-b748-07ec0b72ac26): **avoid**: a good problem told in loose short sentences, without *because*.
+
+Sites in Spanish, read on 2026-12-29. Their text may also have been written with AI: take the principle.
+
+- [Fudo](https://fu.do/es-ar/): tells a service in order, with the words of a kitchen; each title has who and what. Its main title, on the contrary, is a slogan in two beats.
+- [Heja](https://heja.io/es): an app for teams: the coach knows who is coming without chasing anybody.
+- [Tiendanube](https://www.tiendanube.com): in small functions, plain orders: change the size, sort the sections. In the large titles, filler.
+- [Holded](https://www.holded.com/es): questions as an owner asks them: who owes me, and who is late.
+- [Kavak](https://www.kavak.com/mx): figures and conditions in the place of trust.
+
+And the reviews of an app, or of its competitor, in the stores: the exact complaint, in the words of whoever uses it.
+
 ## Presenting
 
 What the speaker sees.

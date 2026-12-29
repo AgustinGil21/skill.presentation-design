@@ -1,15 +1,16 @@
 # Writing
 
 It must sound like the person who is going to say it. Ask for something of theirs (an email, a talk) and write in that
-voice.
+voice. **How to get there, sentence by sentence: `13-how-people-say-it.md`.** Read it before the first title.
 
 ## Titles
 
-- **A sentence that concludes**, with the thing itself: who, what, how much. "Three of every ten appointments are lost to
-  forgetfulness", not "Problem".
+- **What somebody would say if asked "so, what about it?"**: who, what, how much, with its verb. "Three of every ten
+  appointments are lost because people forget", not "Problem", and not "Appointments, never lost again."
+- It is a sentence, not a slogan: no final full stop, no comma with a twist, no word repeated for effect.
 - One or two lines. If it needs three, there are two ideas.
 - It says what is seen, and what is seen proves it.
-- Do not shape them all alike. Five titles with a colon, or five commands, sound like a machine.
+- Do not shape them all alike. Five titles with a colon, five commands or five commas sound like a machine.
 - Not every title has to be an assertion: a question they are already asking, a date, a name or one word are sometimes
   better. It must be a decision.
 
@@ -21,12 +22,14 @@ voice.
   Three because "three sounds good" is noticed.
 - Figures with unit and period. "In 2 days", not "quickly".
 - Acronyms: written out the first time, or not used.
+- Sentences that lean on each other: *because, so, when, until*. A row of short ones is a list without bullets.
 - Read it aloud. Where you change a word while speaking, change it on the slide.
 
 ## What gives away a machine
 
 Full list in `slop/copy.md`. The most frequent: "not just X, it's Y"; three adjectives; a title of two halves with a colon on
-every slide; a sentence that sums up what was just said; abstract subjects ("the solution enables"); praise ("robust",
+every slide; a sentence that sums up what was just said; titles without a verb, cut by a comma; from
+this to that; abstract subjects ("the solution enables"); praise ("robust",
 "innovative"); perfect symmetry; no name, place or date anywhere; long dashes everywhere; the same enthusiasm for all.
 
 What helps is not "sounding human", with jokes and slang, but **knowing something**: the detail that only somebody who

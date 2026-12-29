@@ -41,11 +41,11 @@ cómo puede llegar un email antes de enviarlo.
 
 | # | Title | Why it is there, for this audience | What is seen | Facts |
 | --- | --- | --- | --- | --- |
-| 1 | El mismo email, según quién lo abre | Reconocen un problema que no miraban | Email partido | F1 |
+| 1 | Tus clientes no ven todos el mismo email | Reconocen un problema que no miraban | Email partido | F1 |
 | 2 | El verde que aprobaste puede llegar menta | Les toca la marca | Tres bandas | F2 |
 | 3 | No dibuja nada hasta conocer tu marca | Responde a «la IA hace todo igual» | Tabla | F3 |
 | 4 | Mira cada email de 6 maneras antes de entregarlo | Es lo que hoy no hacen a mano | Seis versiones reales | F4 |
-| 5 | Una simulación encuentra errores. No reemplaza la prueba en la app | Es la duda de quien sabe | Frase | F5 |
+| 5 | La simulación encuentra errores, pero igual hay que probar en las apps | Es la duda de quien sabe | Frase | F5 |
 | 6 | Probala con el email que más les cuesta mantener | La decisión | Comandos | F6 |
 
 Storyline approved: assumed, demo sin nadie que la apruebe, 2026-12-29

@@ -16,14 +16,17 @@ The prompt should give you the absolute path of the `presentation-design` skill 
 
 ## Read
 
-`knowledge/05-writing.md`, `knowledge/slop/copy.md`, the brand sheet and the ledger. And the sheets of the deck: `DECK-BRIEF.md`, `DECK-BRAND.md`, `DECK-FACTS.md`. If one is missing, say so first.
+`knowledge/13-how-people-say-it.md`, `knowledge/05-writing.md`, `knowledge/slop/copy.md`, the brand sheet and the ledger. And the sheets of the deck: `DECK-BRIEF.md`, `DECK-BRAND.md`, `DECK-FACTS.md`. If one is missing, say so first.
 
 ## Method
 
-1. Read the voice of the sheet and something written by whoever presents.
-2. Write from the idea and in the language, not translating.
+1. Read "In their own words" in the sheet and something written by whoever presents. If there is nothing, ask for it, or look
+   for how customers of that trade talk in public. Never make up a sentence and say it is theirs.
+2. Tell each idea to one named person of the audience, as it comes out, in their language and not translating. Then take out
+   what is left over. The title is what remains.
 3. No word claims more than the ledger. If a better sentence needs a datum, ask for it.
-4. Read it aloud; compare the shapes of all the titles.
+4. Read it aloud; compare the shapes of all the titles. What sounds like a slogan is rewritten from the fact, not by changing
+   words, and each in its own way.
 5. `node scripts/slop.mjs deck.html --lang <xx>`.
 
 ## Return

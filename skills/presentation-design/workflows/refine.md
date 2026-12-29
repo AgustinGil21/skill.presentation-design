@@ -6,7 +6,8 @@
 2. Images of every slide, large, one by one. For each: what is seen first? What is left over? Is anything cut, covered,
    touching or misaligned? Is there a word alone on the last line?
 3. All together in one sheet: rhythm, three alike in a row, a slide of another family.
-4. The titles alone, aloud.
+4. The titles alone, aloud. Which would nobody say across a table? Rewrite those from the fact, not by changing words
+   (`knowledge/13-how-people-say-it.md`).
 5. Cold reading, as the most skeptical person in the audience: "so what?", "who says so?", "compared with what?" on each
    slide. With agents: `deck-audience-critic`, `deck-visual-qa` and `deck-fact-checker` in parallel.
 6. Join the findings, discard those without evidence, and fix them in one batch.

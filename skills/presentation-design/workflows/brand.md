@@ -13,7 +13,8 @@ product running → the site today → its last presentations, reports and posts
   now and write it down.
 - **Pictures**: photo, illustration, captures, nothing? What appears in them, how they are cut.
 - **Shapes and space**: straight or round corners, lines, shadows, density.
-- **Voice**: three real sentences. How it addresses people. What it never says.
+- **Voice**: four or five real sentences, copied with their source to "In their own words": of the owner, of customers, of
+  support. Not slogans of the site. How it addresses people. What it never says.
 - **How it presents itself**: a presentation, a keynote, a report of theirs. Rarely looks like its site.
 
 Several identities living together, or a guide that the product ignores? Say it, and ask which one rules.

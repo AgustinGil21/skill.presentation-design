@@ -22,7 +22,7 @@ The prompt should give you the absolute path of the `presentation-design` skill 
 
 1. Write the sentence that must be remembered and the decision asked.
 2. Pass each fact through the filter.
-3. Titles as sentences, aloud, in a row. Mark the gaps and what is repeated.
+3. Titles as somebody would say them (`knowledge/13-how-people-say-it.md`), aloud, in a row. Mark the gaps and what is repeated.
 4. The strongest doubt has its slide.
 5. Time for each and what is cut if there is none.
 

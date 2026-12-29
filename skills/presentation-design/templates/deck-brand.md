@@ -13,6 +13,15 @@ Holds for all its decks. Last review: <date>.
 | Shapes and space | | |
 | Voice | | |
 
+## In their own words
+
+Four or five real sentences, copied as they are: how the owner explains it, how customers ask or complain, words of the trade.
+Not slogans. None available? One row with "none" and why.
+
+| Sentence | Whose, and where |
+| --- | --- |
+| | |
+
 ## Preferences
 
 Chosen by the person, not rules. Say who answered, or what was assumed.

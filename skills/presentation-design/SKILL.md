@@ -70,8 +70,8 @@ When nobody can answer, write what you assumed in `DECK-BRIEF.md`, say it in you
 
 **Story**
 
-1. One idea per slide, and its title is that idea as a sentence, not a topic: "Orders arrive in 2 days, not 9", never
-   "Logistics".
+1. One idea per slide, and its title is that idea said as a person would say it, not a topic and not a slogan: "Orders used to
+   take 9 days and now take 2", never "Logistics" or "Logistics, at your pace."
 2. The strongest thing goes early. No agenda, no "about us" and no history before the reason to listen, unless the
    occasion requires it.
 3. The end asks for something concrete, or leaves on screen what must be remembered. Never "Thank you" or "Questions?".
@@ -82,6 +82,9 @@ When nobody can answer, write what you assumed in `DECK-BRIEF.md`, say it in you
 
 6. Written by a person of that country, for a person, and it can be said aloud without shame. No hollow praise, no
    "not just X, but Y", no three adjectives in a row (`knowledge/05-writing.md`, `knowledge/slop/copy.md`).
+   **The shape matters more than the words**: no titles without a verb cut by a comma, no echoes, no "from A to B", no beats of
+   two or three. Somebody does something, and the sentence says why or when. Collect real sentences of these people first,
+   and read `knowledge/13-how-people-say-it.md` before the first title.
 7. What is said goes in the notes; what must be seen goes on the slide. A deck to be read alone carries more text, and it
    says so in the brief.
 8. No supposed gender, age or level of knowledge.
@@ -145,6 +148,7 @@ When nobody can answer, write what you assumed in `DECK-BRIEF.md`, say it in you
 | Canvases, safe areas, type sizes | `knowledge/03-formats.md` |
 | Length and depth: 5, 15, 45 minutes, to read | `knowledge/04-length-and-depth.md` |
 | Titles, sentences, languages, notes | `knowledge/05-writing.md` |
+| Sounding like a person: shapes of sentences, how to find the voice | `knowledge/13-how-people-say-it.md` |
 | Finding the idea and composing without moulds | `knowledge/06-art-direction.md` |
 | Showing a product: captures, crops, demos | `knowledge/07-showing-the-product.md` |
 | Data and charts | `knowledge/08-data-and-charts.md` |
@@ -164,7 +168,7 @@ When nobody can answer, write what you assumed in `DECK-BRIEF.md`, say it in you
 | `node scripts/gate-check.mjs <folder>` | What is missing in the brand sheet and the brief |
 | `node scripts/facts-check.mjs deck.html [--final]` | Claims without a source, numbers that differ from the ledger |
 | `node scripts/deck-lint.mjs deck.html [--live] [--final]` | Overflow, covered or small text, contrast, crowding, repeated layouts, values outside tokens, motion |
-| `node scripts/slop.mjs deck.html --lang es` | Hollow phrases and basics, in five languages |
+| `node scripts/slop.mjs deck.html --lang es` | Hollow phrases, basics and sentences shaped like slogans, in five languages. Also `titles.txt`, one per line |
 | `node scripts/contrast.mjs <text> <background>` | Contrast of two colors |
 | `node scripts/export.mjs deck.html --to pdf,png,pptx` | The other files. `--slides a,b` for some |
 | `node scripts/contact-sheet.mjs <images>` | All the slides, or several decks, in one image |

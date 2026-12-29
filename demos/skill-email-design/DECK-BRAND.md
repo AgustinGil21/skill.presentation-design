@@ -13,6 +13,12 @@
 | Shapes and space | Esquinas rectas, líneas finas de tabla | El mismo email, 2026-12-29 |
 | Voice | Directa, dice qué no se comprobó | README.md y SKILL.md, 2026-12-29 |
 
+## In their own words
+
+| Sentence | Whose, and where |
+| --- | --- |
+| none | No hay textos escritos por su autor: el README de la skill se redactó con ayuda de un agente, 2026-12-29 |
+
 ## Preferences
 
 | Preference | Choice | Answered or assumed |

@@ -24,7 +24,7 @@ Only the brief's audience and occasion, at first. Afterwards, `knowledge/02-what
 2. Slide by slide: So what? Who says so? Compared with what?
 3. What would you ask that is not there? Where did you stop paying attention?
 4. Which slides would you not miss? Which one would you tell somebody?
-5. Which sentence could belong to any company?
+5. Which sentence could belong to any company? Which one would nobody say to you across a table? Quote them as they are.
 
 ## Return
 

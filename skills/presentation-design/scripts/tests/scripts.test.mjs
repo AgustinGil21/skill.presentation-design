@@ -112,6 +112,28 @@ test('slop: hollow phrases and basics, not concrete sentences', async () => {
   assert.ok(rules(findSlop('<h2>Fast. Simple. Safe.</h2><h2>Clear. Open. Yours.</h2><h2>Now. Here. Free.</h2>', en, { html: true })).includes('same-title'));
 });
 
+test('slop: sentences shaped like slogans, not sentences that people say', async () => {
+  const es = await loadLexicon(['es']);
+  const check = (text) => rules(findSlop(text, es, { lines: true }));
+  assert.deepEqual(check('Las conversaciones del club, adentro del club.'), ['echo']);
+  assert.deepEqual(check('Cada lesión, desde el primer día hasta el alta.'), ['range']);
+  assert.ok(check('El jugador responde «Asistiré». El cuerpo técnico ve quién va, quién no y quién falta responder.').includes('triad'));
+  assert.deepEqual(check('Grupos y mensajes directos, ordenados en carpetas.'), ['cadence']);
+  assert.deepEqual(check('Todo tu restaurante. Una sola plataforma.'), ['beats']);
+  assert.deepEqual(check('Encuentra errores. No reemplaza la prueba.'), ['contrast']);
+  const said = ['Escribile al plantel sin salir de la app', 'Los jugadores avisan si van y vos ves quién falta contestar', 'Si tenés uno de estos bancos, ya lo usás', 'Abierto de lunes a viernes, de 9 a 18'];
+  for (const sentence of said) assert.deepEqual(check(sentence), [], sentence);
+});
+
+test('gate: the brand sheet asks for real sentences', () => {
+  const sheet = (rows) => `## In their own words\n\n| Sentence | Whose, and where |\n| --- | --- |\n${rows}\n`;
+  const voice = (rows) => rules(checkBrand(sheet(rows))).includes('voice');
+  assert.ok(voice('| | |'));
+  assert.ok(voice('| No me contesta nadie | un entrenador, chat |'));
+  assert.ok(!voice('| a la tarde aviso | x, chat |\n| faltan tres | y, chat |\n| no me anda | z, soporte |'));
+  assert.ok(!voice('| none | proyecto nuevo, sin usuarios |'));
+});
+
 test('gate: the empty templates do not pass, and motion needs an answer', () => {
   assert.ok(checkBrand(readFileSync(join(TEMPLATES, 'deck-brand.md'), 'utf8')).length > 5);
   const brief = readFileSync(join(TEMPLATES, 'deck-brief.md'), 'utf8');

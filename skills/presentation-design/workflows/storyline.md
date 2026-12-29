@@ -14,7 +14,9 @@ It is the cheapest moment to be wrong. Do not draw until the titles stand.
    - What do you propose, seen working?
    - Why believe it?
    - What does it ask of them?
-6. **The titles.** One sentence per slide, with a verb and with the thing itself. Read only the titles aloud, one after
+6. **The titles.** One sentence per slide, with a verb and with the thing itself. First tell each one to a person of the
+   audience, as it comes out, and then shorten it (`knowledge/13-how-people-say-it.md`). Save them in a `.txt`, one per line, and run
+   `node scripts/slop.mjs titles.txt`. Read only the titles aloud, one after
    another. They must work as a short speech. Where you need to add "and then…", something is missing; where two say the
    same, one is left over.
 7. **The proof of each.** Beside each title: what will be seen (a capture, a number, a photo, a quote, nothing) and which

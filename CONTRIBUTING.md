@@ -14,7 +14,7 @@ The owner asked for these. They are not changed without asking.
 | The format is asked, and the canvas follows it exactly | Afterwards it becomes a PDF, a print, a post |
 | Animations: asked, and no by default | They only make sense if the person wants them |
 | HTML first, with tokens, easy to edit, delete and ask for | The person keeps working on it |
-| It must not seem written or drawn by an AI, in any language | |
+| It must not seem written or drawn by an AI, in any language | The owner heard it in titles without one forbidden word: the shape gave them away (`knowledge/13-how-people-say-it.md`) |
 | No moulds. Each brand and each idea, its composition; coherence inside a brand | The repeated skeleton was the most frequent complaint in the sister skill |
 | Alignment, tone and the like are the taste of the person: consult, do not impose | Do not turn a preference into a rule |
 | Never a colored stripe on one side of a card | |
@@ -37,6 +37,7 @@ The owner asked for these. They are not changed without asking.
 | A canvas | `scripts/lib/formats.mjs`, `knowledge/03-formats.md` |
 | `templates/deck-viewer.js` | Texts in its three languages; `new-deck.mjs --refresh` on each deck in `demos/` |
 | Columns of a sheet | Template, `gate-check.mjs` or `facts-check.mjs`, the sheets of the demos |
+| A shape in `scripts/lib/shapes.mjs` | Try it on sentences that people wrote: if it stops them, it is wrong. Its test, and `knowledge/13-how-people-say-it.md` |
 | A rule | The scenario that catches its failure, in `evals/scenarios.md`, and `node evals/build-cases.mjs` |
 
 ## Adding references
@@ -74,5 +75,7 @@ when the owner asks. No personal data or paths of a computer.
 - PowerPoint export: seen in the preview of macOS; not opened in PowerPoint, Google Slides or Windows.
 - The viewer: tested in Chrome. Safari and Firefox, no.
 - Meta's covered areas come from guides by third parties, not from its official page.
+- How people talk: read above all in English, and in Spanish of Argentina and Spain. Missing: Portuguese, French and German, and
+  voices that are not written, like calls and talks. The marks of generated text change: review them with each model.
 - References are thin in: real decks of public companies, tenders, health, public sector, Spanish and Portuguese, print.
 - Only one brand in the demos. An investor deck and a board deck, with real data, are missing.

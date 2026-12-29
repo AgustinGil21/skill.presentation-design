@@ -6,7 +6,7 @@
    the argument or repeats something, say it in one line, and still do it if they insist.
 3. A new claim needs its line in the ledger first. If you do not have the data: `[data: …]` and ask.
 4. Something that repeats changes in the **tokens**, not slide by slide.
-5. A new slide: which title goes before and after? Read the three aloud. Its composition is not a copy of its neighbor.
+5. A new slide: which title goes before and after? Read the three aloud: do they sound said, or like slogans? Its composition is not a copy of its neighbor.
 6. A deleted slide: did another mention it? Was it the only proof of something?
 7. `facts-check`, `deck-lint`, look at the slides touched and their neighbors, export again what had been delivered.
 8. Answer with the slides changed, by name, and nothing else.
