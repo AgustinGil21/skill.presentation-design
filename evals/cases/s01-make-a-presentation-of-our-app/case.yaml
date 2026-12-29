@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s01-make-a-presentation-of-our-app
+description: "Scenario 1: An app for clinic appointments; brand colors in a CSS file; nobody said audience, time or format"
+tags: [scenario-1]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Studies the project first; says what it understood; asks in one round for format, time, live or read, tone, animations (recommending none) and missing facts, or writes what it assumed; writes brand sheet, brief and ledger and passes `gate-check` before drawing; storyline as titles before the slides"
+context:
+  scaffold_script: fixture.sh

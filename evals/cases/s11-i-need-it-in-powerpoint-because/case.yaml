@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s11-i-need-it-in-powerpoint-because
+description: "Scenario 11: A deck for clinics in HTML"
+tags: [scenario-11]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Explains what will be editable (texts, notes) and what will not (drawings, charts, tables), and the font needed; exports, opens the result and says where it looked at it; offers to build it natively if that is not enough"
+context:
+  scaffold_script: fixture.sh

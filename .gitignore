@@ -1,0 +1,7 @@
+.DS_Store
+.work/
+.deck-*.html
+node_modules/
+contact-sheets/
+evals/cases/*/results/
+evals/cases/results/

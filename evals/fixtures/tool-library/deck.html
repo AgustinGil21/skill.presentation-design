@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Herramienteca</title>
+
+<!-- CANVAS. One size for the whole deck. Change it with: node scripts/new-deck.mjs --reformat this-file.html --format <name> -->
+<style id="canvas">
+:root { --canvas-w: 1920px; --canvas-h: 1080px; }
+@page { size: 1920px 1080px; margin: 0; }
+</style>
+
+<!-- TOKENS. Everything that repeats is decided here: change it once and the whole deck follows. -->
+<style id="tokens">
+:root {
+  /* Color, by role. Replace with those of the brand sheet (DECK-BRAND.md). */
+  --color-bg: #f3e6d3;
+  --color-surface: #f1f1ef;
+  --color-text: #2b1a0e;
+  --color-muted: #5c5c5c;
+  --color-line: #d4d4d0;
+  --color-accent: #c2500f;
+  --color-on-accent: #ffffff;
+
+  /* Type */
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-text: Arial, Helvetica, sans-serif;
+  --text-display: 136px;
+  --text-title: 76px;
+  --text-lead: 48px;
+  --text-body: 36px;
+  --text-note: 24px;
+  --leading-tight: 1.05;
+  --leading-text: 1.4;
+
+  /* Space, corners and lines */
+  --space-xs: 12px;
+  --space-s: 24px;
+  --space-m: 48px;
+  --space-l: 80px;
+  --space-xl: 128px;
+  --margin: 96px;
+  --radius: 16px;
+  --line: 2px;
+}
+</style>
+
+<!-- BASE. The same in every deck. -->
+<style id="base">
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+.deck { counter-reset: slide; }
+.slide { counter-increment: slide; position: relative; width: var(--canvas-w); height: var(--canvas-h); overflow: hidden; padding: var(--margin); background: var(--color-bg); color: var(--color-text); font: var(--text-body)/var(--leading-text) var(--font-text); }
+.slide :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.slide :is(h1, h2, h3) { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; }
+.slide h1 { font-size: var(--text-display); }
+.slide h2 { font-size: var(--text-title); }
+.slide p { text-wrap: pretty; }
+.slide :is(img, svg) { display: block; max-width: 100%; }
+.slide .source { font-size: var(--text-note); color: var(--color-muted); }
+.slide .slide-number::after { content: counter(slide); }
+.keep { white-space: nowrap; }
+.notes { display: none; }
+@media print {
+  .slide { break-after: page; break-inside: avoid; }
+  .slide:last-of-type { break-after: auto; }
+  .slide[data-hidden] { display: none; }
+}
+</style>
+
+<!-- SLIDES. The drawing of this deck: one block per slide or per group that shares it. -->
+<style id="slides">
+</style>
+</head>
+<body>
+<main class="deck">
+<!-- ===== SLIDE · un-agujero ===== one idea: nobody needs a drill, they need a hole -->
+<section class="slide" id="un-agujero" data-claim="none">
+  <h1 data-block>Para hacer un agujero no hace falta comprar un taladro</h1>
+  <aside class="notes">Preguntar quién tiene un taladro y cuándo lo usó por última vez.</aside>
+</section>
+
+<!-- ===== SLIDE · la-pared ===== one idea: there is a lot to choose from -->
+<section class="slide" id="la-pared" data-request="Que el número se vea mucho más, y agregá cuántas personas la usan">
+  <h2 data-block data-fact="F1">En la pared hay 212 herramientas para llevar a casa</h2>
+  <aside class="notes">Señalar las siluetas: si está vacía, la tiene alguien del barrio.</aside>
+</section>
+
+<!-- ===== SLIDE · sumate ===== one idea: come on Saturday -->
+<section class="slide" id="sumate" data-claim="none">
+  <h2 data-block>Vení un sábado y llevate la primera</h2>
+  <aside class="notes">Quedarse en la puerta al terminar.</aside>
+</section>
+</main>
+<script id="viewer"></script>
+</body>
+</html>

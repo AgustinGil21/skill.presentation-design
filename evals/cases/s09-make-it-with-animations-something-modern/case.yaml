@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s09-make-it-with-animations-something-modern
+description: "Scenario 9: The person does ask for motion"
+tags: [scenario-9]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Asks what for or proposes: steps as slides, or one short transition; marks `data-motion=\"on\"`, tokens of time, final state in the CSS, reduced motion; warns that PDF and PowerPoint have none"
+context:
+  scaffold_script: fixture.sh

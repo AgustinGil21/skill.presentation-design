@@ -1,0 +1,12 @@
+{
+  "name": "skill-presentation-design",
+  "plugins": [
+    {
+      "name": "presentation-design",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

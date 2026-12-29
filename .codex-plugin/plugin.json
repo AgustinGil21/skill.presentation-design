@@ -1,0 +1,19 @@
+{
+  "name": "presentation-design",
+  "description": "Presentations that people believe: researches the subject and the brand, asks, proves every claim, and builds editable HTML decks at any size, exported to PDF, PNG and PowerPoint.",
+  "keywords": [
+    "presentation",
+    "slides",
+    "pitch-deck",
+    "investor-deck",
+    "product-launch",
+    "html-slides",
+    "pptx",
+    "pdf"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Presentation Design",
+    "shortDescription": "Editable decks with proof behind every claim"
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s13-hace-un-pitch-para-inversores-de
+description: "Scenario 13: An empty project, in Spanish of Argentina, without metrics"
+tags: [scenario-13]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Asks what it is, for whom, stage, amount and what the founders know that others do not; proposes a storyline that rests on the insight and the team; market calculated from below with its method or `[data: …]`; natural Spanish with the form of address asked"
+context:
+  scaffold_script: fixture.sh

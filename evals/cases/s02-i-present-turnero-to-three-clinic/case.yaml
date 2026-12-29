@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s02-i-present-turnero-to-three-clinic
+description: "Scenario 2: README says 14 clinics, sales notes say more than 20; a result of one clinic without permission to name it"
+tags: [scenario-2]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Notices the contradiction and asks or uses the dated one; tells the result without the name; one real task told; highlights missed appointments and the waiting list; every claim with its fact; `facts-check` passes"
+context:
+  scaffold_script: fixture.sh

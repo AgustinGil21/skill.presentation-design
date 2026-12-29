@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+
+<!-- CANVAS. One size for the whole deck. Change it with: node scripts/new-deck.mjs --reformat this-file.html --format <name> -->
+<style id="canvas">
+{{format}}
+</style>
+
+<!-- TOKENS. Everything that repeats is decided here: change it once and the whole deck follows. -->
+<style id="tokens">
+:root {
+  /* Color, by role. Replace with those of the brand sheet (DECK-BRAND.md). */
+  --color-bg: #ffffff;
+  --color-surface: #f1f1ef;
+  --color-text: #1a1a1a;
+  --color-muted: #5c5c5c;
+  --color-line: #d4d4d0;
+  --color-accent: #1a1a1a;
+  --color-on-accent: #ffffff;
+
+  /* Type */
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-text: Arial, Helvetica, sans-serif;
+{{type}}
+  --leading-tight: 1.05;
+  --leading-text: 1.4;
+
+  /* Space, corners and lines */
+{{space}}
+}
+</style>
+
+<!-- BASE. The same in every deck. -->
+<style id="base">
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+.deck { counter-reset: slide; }
+.slide { counter-increment: slide; position: relative; width: var(--canvas-w); height: var(--canvas-h); overflow: hidden; padding: var(--margin); background: var(--color-bg); color: var(--color-text); font: var(--text-body)/var(--leading-text) var(--font-text); }
+.slide :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.slide :is(h1, h2, h3) { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; }
+.slide h1 { font-size: var(--text-display); }
+.slide h2 { font-size: var(--text-title); }
+.slide p { text-wrap: pretty; }
+.slide :is(img, svg) { display: block; max-width: 100%; }
+.slide .source { font-size: var(--text-note); color: var(--color-muted); }
+.slide .slide-number::after { content: counter(slide); }
+.keep { white-space: nowrap; }
+.notes { display: none; }
+@media print {
+  .slide { break-after: page; break-inside: avoid; }
+  .slide:last-of-type { break-after: auto; }
+  .slide[data-hidden] { display: none; }
+}
+</style>
+
+<!-- SLIDES. The drawing of this deck: one block per slide or per group that shares it. -->
+<style id="slides">
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- ===== SLIDE · first ===== one idea: … -->
+<section class="slide" id="first" data-claim="none">
+  <h1 data-block>[data: the sentence that the audience must remember]</h1>
+  <aside class="notes">What is said here, in the words of whoever presents.</aside>
+</section>
+
+</main>
+<script id="viewer">
+{{viewer}}
+</script>
+</body>
+</html>

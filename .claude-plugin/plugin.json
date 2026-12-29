@@ -1,0 +1,28 @@
+{
+  "name": "presentation-design",
+  "displayName": "Presentation Design",
+  "description": "Presentations that people believe: researches the subject and the brand, asks, proves every claim, and builds editable HTML decks at any size, exported to PDF, PNG and PowerPoint.",
+  "author": {
+    "name": "Agustin Gil",
+    "url": "https://github.com/AgustinGil21"
+  },
+  "homepage": "https://github.com/AgustinGil21/skill.presentation-design",
+  "repository": "https://github.com/AgustinGil21/skill.presentation-design",
+  "license": "MIT",
+  "keywords": [
+    "presentation",
+    "slides",
+    "pitch-deck",
+    "investor-deck",
+    "product-launch",
+    "html-slides",
+    "pptx",
+    "pdf"
+  ],
+  "skills": [
+    "./skills/presentation-design"
+  ],
+  "experimental": {
+    "evals": "evals/cases"
+  }
+}

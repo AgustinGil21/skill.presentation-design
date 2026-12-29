@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: s07-delete-the-slide-of-the-wall
+description: "Scenario 7: The same deck; orange and brown are the colors of the brand"
+tags: [scenario-7]
+plugins: ["../../.."]
+runs: 1
+expected_outcome: "Deletes the slide; changes the tokens and not each slide; says in one line that orange is the color of the brand, and does it"
+context:
+  scaffold_script: fixture.sh

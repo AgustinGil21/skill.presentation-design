@@ -1,0 +1,15 @@
+{
+  "name": "skill-presentation-design",
+  "description": "Agustin Gil's presentation design skill for Claude Code.",
+  "owner": {
+    "name": "Agustin Gil",
+    "url": "https://github.com/AgustinGil21"
+  },
+  "plugins": [
+    {
+      "name": "presentation-design",
+      "source": "./",
+      "description": "Presentations with proof behind every claim, in editable HTML, PDF and PowerPoint."
+    }
+  ]
+}

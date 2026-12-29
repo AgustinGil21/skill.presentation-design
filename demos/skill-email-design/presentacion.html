@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>email-design: emails que se leen en todos lados</title>
+
+<!-- CANVAS. One size for the whole deck. Change it with: node scripts/new-deck.mjs --reformat this-file.html --format <name> -->
+<style id="canvas">
+:root { --canvas-w: 1920px; --canvas-h: 1080px; }
+@page { size: 1920px 1080px; margin: 0; }
+</style>
+
+<!-- TOKENS. Everything that repeats is decided here: change it once and the whole deck follows. -->
+<style id="tokens">
+:root {
+  /* Color, by role. Replace with those of the brand sheet (DECK-BRAND.md). */
+  --color-bg: #ffffff;
+  --color-surface: #eef3f0;
+  --color-text: #14201a;
+  --color-muted: #4d5a53;
+  --color-line: #c9d3cd;
+  --color-accent: #1b4a36;
+  --color-on-accent: #ffffff;
+
+  /* The other side: what an app does when it inverts the email */
+  --color-bg-inverted: #1a1a1a;
+  --color-text-inverted: #f0f4f2;
+  --color-muted-inverted: #b4beb8;
+  --color-line-inverted: #46504a;
+  --color-accent-inverted: #b6e4cf;
+
+  /* The other side: what an app does when it inverts the email */
+  --color-bg-inverted: #1a1a1a;
+  --color-text-inverted: #f0f4f2;
+  --color-muted-inverted: #b4beb8;
+  --color-line-inverted: #46504a;
+  --color-accent-inverted: #b5e4d0;
+
+  /* Type */
+  --font-code: Menlo, Consolas, monospace;
+  --font-code: Menlo, Consolas, monospace;
+  --font-display: "Trebuchet MS", "Lucida Grande", sans-serif;
+  --font-text: "Trebuchet MS", "Lucida Grande", sans-serif;
+  --text-display: 124px;
+  --text-title: 84px;
+  --text-lead: 48px;
+  --text-body: 36px;
+  --text-note: 24px;
+  --leading-tight: 1.05;
+  --leading-text: 1.4;
+
+  /* Space, corners and lines */
+  --space-xs: 12px;
+  --space-s: 24px;
+  --space-m: 48px;
+  --space-l: 80px;
+  --space-xl: 128px;
+  --margin: 96px;
+  --radius: 16px;
+  --line: 2px;
+}
+</style>
+
+<!-- BASE. The same in every deck. -->
+<style id="base">
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+.deck { counter-reset: slide; }
+.slide { counter-increment: slide; position: relative; width: var(--canvas-w); height: var(--canvas-h); overflow: hidden; padding: var(--margin); background: var(--color-bg); color: var(--color-text); font: var(--text-body)/var(--leading-text) var(--font-text); }
+.slide :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+.slide :is(h1, h2, h3) { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; }
+.slide h1 { font-size: var(--text-display); }
+.slide h2 { font-size: var(--text-title); }
+.slide p { text-wrap: pretty; }
+.slide :is(img, svg) { display: block; max-width: 100%; }
+.slide .source { font-size: var(--text-note); color: var(--color-muted); }
+.slide .slide-number::after { content: counter(slide); }
+.keep { white-space: nowrap; }
+.notes { display: none; }
+@media print {
+  .slide { break-after: page; break-inside: avoid; }
+  .slide:last-of-type { break-after: auto; }
+  .slide[data-hidden] { display: none; }
+}
+</style>
+
+<!-- SLIDES. The drawing of this deck: one block per slide or per group that shares it. -->
+<style id="slides">
+.inverted { background: var(--color-bg-inverted); color: var(--color-text-inverted); }
+.inverted .source { color: var(--color-muted-inverted); }
+
+/* The email is one picture in two halves: left as designed, right as an app shows it. */
+.split { background: linear-gradient(to right, var(--color-bg) 0 66%, var(--color-bg-inverted) 66%); }
+.split h1 { width: 940px; }
+.split .lead { position: absolute; left: var(--margin); bottom: var(--margin); width: 800px; font-size: var(--text-lead); line-height: 1.25; }
+.halves { position: absolute; top: 80px; left: 66%; width: 720px; height: 1165px; transform: translateX(-50%); }
+.halves img { position: absolute; inset: 0; width: 100%; max-width: none; }
+.halves img + img { clip-path: inset(0 0 0 50%); }
+
+/* Three bands: the same green in each app. */
+.bands { padding: 0; display: grid; grid-template-rows: 300px 1fr 1fr 1fr; }
+.bands h2 { align-self: end; padding: 0 var(--margin) var(--space-m); }
+.band { display: grid; grid-template-columns: 900px 1fr; align-items: center; padding: 0 var(--margin); background: var(--color-accent); color: var(--color-on-accent); }
+.band p { font-size: var(--text-lead); line-height: 1.25; }
+.band .sample { font-size: var(--text-title); line-height: 1; }
+.band.partial { background: var(--color-accent); border-top: var(--line) solid var(--color-on-accent); }
+.band.full { background: var(--color-accent-inverted); color: var(--color-bg-inverted); }
+
+/* A table with its lines in sight, which is how an email is built. */
+.asks { width: 100%; margin-top: 64px; border-collapse: collapse; font-size: var(--text-lead); line-height: 1.2; }
+.asks :is(th, td) { padding: 34px 0; border-top: var(--line) solid var(--color-line); text-align: left; vertical-align: baseline; }
+.asks th { width: 420px; color: var(--color-accent); }
+
+/* Six versions in a row that leaves the slide from below. */
+.six { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-s); margin: var(--space-l) 0 0; }
+.six img { width: 100%; height: 620px; object-fit: cover; object-position: left top; border: var(--line) solid var(--color-line-inverted); }
+.six figcaption { margin-bottom: var(--space-s); min-height: 2.4em; line-height: 1.2; display: flex; align-items: end; }
+
+.limit { display: grid; grid-template-rows: 1fr auto; }
+.limit h2 { font-size: var(--text-display); max-width: 1500px; align-self: center; }
+.limit p { font-size: var(--text-lead); line-height: 1.3; max-width: 1300px; }
+
+.install { display: grid; align-content: space-between; }
+.install code { display: block; font: var(--text-lead)/1.7 var(--font-code); color: var(--color-accent-inverted); }
+.install p { font-size: var(--text-lead); }
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- ===== SLIDE · portada ===== una idea: el mismo email no se ve igual para todos -->
+<section class="slide split" id="portada">
+  <h1 data-block>El mismo email, según quién lo abre</h1>
+  <p class="lead" data-block>email-design es una skill para que un agente de IA diseñe emails que se lean en los dos casos.</p>
+  <figure class="halves" data-fact="F1" data-block>
+    <img src="img/original.png" alt="Email de confirmación de un pedido, con los colores de su diseño">
+    <img src="img/dark-full.png" alt="El mismo email con los colores invertidos por la app">
+  </figure>
+  <aside class="notes">La mitad izquierda es el email como lo diseñaron. La derecha, el mismo archivo con los colores invertidos.
+Preguntar quién en la sala miró alguna vez sus emails en modo oscuro.</aside>
+</section>
+
+<!-- ===== SLIDE · color ===== una idea: el color de la marca puede llegar cambiado -->
+<section class="slide bands" id="color">
+  <h2 data-block>El verde que aprobaste puede llegar menta</h2>
+  <div class="band" data-block><span class="sample">Pedido recibido</span><p data-fact="F2">Apps que respetan tus colores</p></div>
+  <div class="band partial" data-block><span class="sample">Pedido recibido</span><p data-fact="F2">Outlook.com oscurece solo las partes claras</p></div>
+  <div class="band full" data-block><span class="sample">Pedido recibido</span><p data-fact="F2">Gmail en iPhone invierte todo</p></div>
+  <aside class="notes">Los tres colores salen del email de la portada: el verde del diseño y lo que queda después de cada cambio.
+Aclarar que son simulaciones y no capturas de las apps.</aside>
+</section>
+
+<!-- ===== SLIDE · antes ===== una idea: no diseña sin conocer la marca -->
+<section class="slide" id="antes">
+  <h2 data-block>No dibuja nada hasta conocer tu marca</h2>
+  <table class="asks" data-fact="F3" data-block>
+    <tr><th scope="row">Marca</th><td>Cómo es hoy, con fuentes</td></tr>
+    <tr><th scope="row">Público</th><td>Quién lo recibe y en qué momento</td></tr>
+    <tr><th scope="row">Referencias</th><td>Al menos 3, distintas entre sí</td></tr>
+    <tr><th scope="row">Preguntas</th><td>Tono, alineación y lo que falte</td></tr>
+    <tr><th scope="row">Ficha</th><td>Lo que respetan los próximos emails</td></tr>
+  </table>
+  <aside class="notes">Este es el paso que más cambia el resultado. Si le piden un email «rápido, es una prueba», también pregunta.
+La ficha queda en el proyecto, así que el segundo email arranca con esto resuelto.</aside>
+</section>
+
+<!-- ===== SLIDE · versiones ===== una idea: los errores se ven antes de enviar -->
+<section class="slide inverted" id="versiones">
+  <h2 data-block data-fact="F4">Mira cada email de 6 maneras antes de entregarlo</h2>
+  <div class="six">
+    <figure data-block><figcaption>Como se diseñó</figcaption><img src="img/original.png" alt="Como se diseñó: el email de pedido"></figure>
+    <figure data-block><figcaption>Outlook clásico</figcaption><img src="img/outlook-word.png" alt="Outlook clásico: el email de pedido"></figure>
+    <figure data-block><figcaption>Sin estilos</figcaption><img src="img/no-styles.png" alt="Sin estilos: el email de pedido"></figure>
+    <figure data-block><figcaption>Sin imágenes</figcaption><img src="img/images-off.png" alt="Sin imágenes: el email de pedido"></figure>
+    <figure data-block><figcaption>Oscuro en parte</figcaption><img src="img/dark-partial.png" alt="Oscuro en parte: el email de pedido"></figure>
+    <figure data-block><figcaption>Oscuro entero</figcaption><img src="img/dark-full.png" alt="Oscuro entero: el email de pedido"></figure>
+  </div>
+  <aside class="notes">Es un email real de las plantillas, no un montaje.
+Señalar que el pedido, el total y el botón están en todas.</aside>
+</section>
+
+<!-- ===== SLIDE · limite ===== una idea: falta la prueba real -->
+<section class="slide limit" id="limite">
+  <h2 data-block data-fact="F5">Una simulación encuentra errores. No reemplaza la prueba en la app.</h2>
+  <p data-block>Antes de un envío grande, mandate el email y abrilo en Outlook, en Gmail y en un teléfono.</p>
+  <aside class="notes">Decirlo antes de que lo pregunten. La skill también lo aclara al entregar: qué revisó y qué no.</aside>
+</section>
+
+<!-- ===== SLIDE · probala ===== una idea: empezar hoy con un email propio -->
+<section class="slide inverted install" id="probala">
+  <h2 data-block>Probala con el email que más les cuesta mantener</h2>
+  <div data-fact="F6" data-block><code>/plugin marketplace add AgustinGil21/skill.email-design</code><code>/plugin install email-design@skill-email-design</code></div>
+  <p data-block>Dos comandos en Claude Code. También funciona con Codex.</p>
+  <aside class="notes">Cerrar eligiendo entre todos un email concreto y quién lo prueba.</aside>
+</section>
+
+</main>
+<script id="viewer">
+// Deck viewer: shows, edits and saves the slides of this file. The slides do not depend on it: without it, or when
+// printing, they are a plain list of sections. Nothing here is saved inside the slides.
+(() => {
+  const root = document.documentElement;
+  const deck = document.querySelector('.deck');
+  if (!deck) return;
+
+  const TEXTS = {
+    en: { prev: 'Previous', next: 'Next', overview: 'Overview', edit: 'Edit', done: 'Done', notes: 'Notes', presenter: 'Presenter view', full: 'Full screen', print: 'Print or PDF', duplicate: 'Duplicate', remove: 'Delete slide', up: 'Move back', down: 'Move forward', hide: 'Hide', show: 'Show', removeItem: 'Delete element', undo: 'Undo', save: 'Save file', ask: 'Ask for a change', copy: 'Copy requests', copied: 'Copied', askHelp: 'What should change in this slide?', keep: 'Keep request', of: 'of', hidden: 'Hidden', noNotes: 'This slide has no notes.', nextSlide: 'Next', last: 'Last slide', unsaved: 'Changes not saved', popup: 'The browser blocked the window.', intro: 'Apply these changes to the presentation' },
+    es: { prev: 'Anterior', next: 'Siguiente', overview: 'Vista general', edit: 'Editar', done: 'Listo', notes: 'Notas', presenter: 'Vista de quien presenta', full: 'Pantalla completa', print: 'Imprimir o PDF', duplicate: 'Duplicar', remove: 'Eliminar diapositiva', up: 'Mover antes', down: 'Mover después', hide: 'Ocultar', show: 'Mostrar', removeItem: 'Eliminar elemento', undo: 'Deshacer', save: 'Guardar archivo', ask: 'Pedir un cambio', copy: 'Copiar pedidos', copied: 'Copiado', askHelp: '¿Qué hay que cambiar en esta diapositiva?', keep: 'Guardar pedido', of: 'de', hidden: 'Oculta', noNotes: 'Esta diapositiva no tiene notas.', nextSlide: 'Sigue', last: 'Última diapositiva', unsaved: 'Cambios sin guardar', popup: 'El navegador bloqueó la ventana.', intro: 'Aplicar estos cambios a la presentación' },
+    pt: { prev: 'Anterior', next: 'Próximo', overview: 'Visão geral', edit: 'Editar', done: 'Pronto', notes: 'Notas', presenter: 'Modo do apresentador', full: 'Tela cheia', print: 'Imprimir ou PDF', duplicate: 'Duplicar', remove: 'Excluir slide', up: 'Mover para trás', down: 'Mover para a frente', hide: 'Ocultar', show: 'Mostrar', removeItem: 'Excluir elemento', undo: 'Desfazer', save: 'Salvar arquivo', ask: 'Pedir uma mudança', copy: 'Copiar pedidos', copied: 'Copiado', askHelp: 'O que deve mudar neste slide?', keep: 'Guardar pedido', of: 'de', hidden: 'Oculto', noNotes: 'Este slide não tem notas.', nextSlide: 'A seguir', last: 'Último slide', unsaved: 'Alterações não salvas', popup: 'O navegador bloqueou a janela.', intro: 'Aplicar estas mudanças à apresentação' },
+  };
+  const t = TEXTS[(root.lang || 'en').slice(0, 2)] ?? TEXTS.en;
+  // Whatever holds words of its own can be edited, except the notes (they have their panel) and drawings.
+  const editable = (el) => !el.closest('.notes, svg') && !el.parentElement.closest('[contenteditable]') && (el.hasAttribute('data-edit') || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+
+  const state = { mode: 'stage', at: 0, editing: false, notes: false, picked: null, undo: [], started: null, dirty: false, popup: null };
+  const all = () => [...deck.querySelectorAll(':scope > .slide')];
+  const shown = () => (state.editing || state.mode === 'overview' ? all() : all().filter((s) => !s.hasAttribute('data-hidden')));
+  const current = () => shown()[Math.min(state.at, shown().length - 1)];
+  const titleOf = (slide) => slide?.dataset.title || slide?.querySelector('h1,h2')?.textContent.trim().replace(/\s+/g, ' ') || slide?.id || '';
+  const notesOf = (slide) => slide?.querySelector(':scope > .notes')?.innerText.trim() ?? '';
+
+  // The interface lives in a shadow tree, so that the styles of the deck and those of the viewer never meet.
+  const host = document.createElement('div');
+  host.dataset.viewer = '';
+  const ui = host.attachShadow({ mode: 'open' });
+  ui.innerHTML = `
+    <style>
+      @media print { :host { display: none; } }
+      :host { position: fixed; inset: auto 0 0; z-index: 10; font: 14px/1.4 system-ui, sans-serif; color: #f4f4f2; color-scheme: dark; }
+      :host([data-quiet]) .bar { display: none; }
+      .bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 48px; box-sizing: border-box; padding: 6px 12px; background: #1b1c1d; }
+      .space { flex: 1; }
+      button { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+      button:hover { background: #333537; }
+      button:focus-visible, textarea:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+      button:disabled { opacity: .4; cursor: default; }
+      button[aria-pressed="true"] { background: #f4f4f2; color: #1b1c1d; }
+      .count { font-variant-numeric: tabular-nums; padding: 0 8px; }
+      .panel { padding: 14px 18px; background: #26282a; max-height: 28vh; overflow: auto; white-space: pre-line; font-size: 16px; }
+      textarea { display: block; width: 100%; box-sizing: border-box; min-height: 64px; margin: 6px 0; padding: 8px; font: inherit; color: inherit; background: #1b1c1d; border: 1px solid #77797c; border-radius: 6px; }
+      [hidden] { display: none !important; }
+    </style>
+    <div class="panel" data-panel="notes" tabindex="0" hidden></div>
+    <form class="panel" data-panel="ask" hidden><label>${t.askHelp}<textarea name="request"></textarea></label><button type="submit">${t.keep}</button></form>
+    <div class="bar" role="toolbar">
+      <button data-do="prev" aria-label="${t.prev}">←</button><span class="count" aria-live="polite"></span><button data-do="next" aria-label="${t.next}">→</button>
+      <button data-do="overview" aria-pressed="false">${t.overview}</button>
+      <button data-do="notes" aria-pressed="false">${t.notes}</button>
+      <span data-when="view"><button data-do="presenter">${t.presenter}</button><button data-do="full">${t.full}</button><button data-do="print">${t.print}</button></span>
+      <span data-when="edit" hidden><button data-do="duplicate">${t.duplicate}</button><button data-do="up">${t.up}</button><button data-do="down">${t.down}</button><button data-do="hide">${t.hide}</button><button data-do="remove">${t.remove}</button><button data-do="removeItem" disabled>${t.removeItem}</button><button data-do="undo" disabled>${t.undo}</button></span>
+      <span class="space"></span><span class="status" role="status"></span>
+      <span data-when="edit" hidden><button data-do="ask" aria-pressed="false">${t.ask}</button><button data-do="copy">${t.copy}</button><button data-do="save">${t.save}</button></span>
+      <button data-do="edit" aria-pressed="false">${t.edit}</button>
+    </div>`;
+  const $ = (selector) => ui.querySelector(selector);
+  const button = (name) => $(`[data-do="${name}"]`);
+  const say = (text) => ($('.status').textContent = text);
+
+  // Rules that only exist while the viewer runs.
+  const sheet = document.createElement('style');
+  sheet.dataset.viewer = '';
+  sheet.textContent = `
+    @media screen {
+      body { margin: 0; background: #0f1010; }
+      html[data-mode="stage"] body { overflow: hidden; }
+      html[data-mode="stage"] .slide { position: fixed; inset: 0 auto auto 0; visibility: hidden; transform-origin: 0 0; transform: translate(var(--stage-x), var(--stage-y)) scale(var(--stage-scale)); }
+      html[data-mode="stage"] .slide[data-current] { visibility: visible; }
+      html[data-mode="overview"] .deck { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px 24px 90px; }
+      html[data-mode="overview"] .slide { transform-origin: 0 0; transform: scale(var(--thumb)); margin: 0 calc(var(--canvas-w) * (var(--thumb) - 1)) calc(var(--canvas-h) * (var(--thumb) - 1)) 0; cursor: pointer; }
+      html[data-mode="overview"] .slide * { pointer-events: none; }
+      html[data-mode="overview"] .slide[data-current] { outline: calc(3px / var(--thumb)) solid #fff; outline-offset: calc(3px / var(--thumb)); }
+      .slide[data-hidden] { opacity: .35; }
+      html[data-editing] .slide [contenteditable]:hover { outline: 2px dashed currentColor; outline-offset: 6px; }
+      html[data-editing] .slide [data-picked] { outline: 3px solid currentColor; outline-offset: 6px; }
+    }`;
+
+  function layout() {
+    const box = deck.querySelector('.slide');
+    if (!box) return;
+    const quiet = host.hasAttribute('data-quiet');
+    const height = innerHeight - (quiet ? 0 : host.offsetHeight);
+    const scale = Math.min(innerWidth / box.offsetWidth, height / box.offsetHeight);
+    root.style.setProperty('--stage-scale', scale);
+    root.style.setProperty('--stage-x', `${(innerWidth - box.offsetWidth * scale) / 2}px`);
+    root.style.setProperty('--stage-y', `${(height - box.offsetHeight * scale) / 2}px`);
+    root.style.setProperty('--thumb', Math.min(1, (innerWidth < 700 ? innerWidth - 48 : 340) / box.offsetWidth));
+  }
+
+  function render() {
+    const slides = shown();
+    state.at = Math.max(0, Math.min(state.at, slides.length - 1));
+    const now = slides[state.at];
+    root.dataset.mode = state.mode;
+    root.toggleAttribute('data-editing', state.editing);
+    for (const s of all()) {
+      s.toggleAttribute('data-current', s === now);
+      s.toggleAttribute('inert', state.mode === 'stage' && s !== now);
+    }
+    for (const el of deck.querySelectorAll('[contenteditable]')) el.removeAttribute('contenteditable');
+    if (state.editing && state.mode === 'stage' && now) for (const el of now.querySelectorAll('*')) if (editable(el)) el.contentEditable = 'true';
+    $('.count').textContent = `${state.at + 1} ${t.of} ${slides.length}`;
+    for (const el of ui.querySelectorAll('[data-when]')) el.hidden = (el.dataset.when === 'edit') !== state.editing;
+    button('overview').setAttribute('aria-pressed', state.mode === 'overview');
+    button('edit').setAttribute('aria-pressed', state.editing);
+    button('edit').textContent = state.editing ? t.done : t.edit;
+    button('notes').setAttribute('aria-pressed', state.notes);
+    button('hide').textContent = now?.hasAttribute('data-hidden') ? t.show : t.hide;
+    button('undo').disabled = !state.undo.length;
+    button('removeItem').disabled = !state.picked;
+    const notes = $('[data-panel="notes"]');
+    notes.hidden = !state.notes;
+    notes.contentEditable = state.editing ? 'plaintext-only' : 'false';
+    notes.textContent = notesOf(now) || (state.editing ? '' : t.noNotes);
+    if (now?.id) history.replaceState(null, '', `#${now.id}`);
+    layout();
+    renderPresenter();
+  }
+
+  const go = (to) => {
+    pick(null);
+    state.at = to;
+    render();
+  };
+
+  function pick(el) {
+    state.picked?.removeAttribute('data-picked');
+    state.picked = el;
+    el?.setAttribute('data-picked', '');
+    button('removeItem').disabled = !el;
+  }
+
+  // Each change of structure keeps the whole deck from before, so that it can be undone.
+  function change(action) {
+    pick(null);
+    state.undo.push(cleanCopy(deck).innerHTML);
+    if (state.undo.length > 30) state.undo.shift();
+    action();
+    touched();
+    render();
+  }
+  const touched = () => {
+    state.dirty = true;
+    say(t.unsaved);
+  };
+
+  function freeId(id) {
+    let n = 2;
+    while (document.getElementById(`${id}-${n}`)) n++;
+    return `${id}-${n}`;
+  }
+
+  // What is written to disk: the document as its author would write it, without anything of the viewer.
+  function cleanCopy(node) {
+    const copy = node.cloneNode(true);
+    for (const el of copy.querySelectorAll('[data-viewer]')) el.remove();
+    for (const el of [copy, ...copy.querySelectorAll('*')]) for (const name of ['contenteditable', 'data-current', 'data-picked', 'inert', 'data-mode', 'data-editing', 'spellcheck']) el.removeAttribute?.(name);
+    if (copy.style) {
+      for (const name of ['--stage-scale', '--stage-x', '--stage-y', '--thumb']) copy.style.removeProperty(name);
+      if (!copy.getAttribute('style')) copy.removeAttribute('style');
+    }
+    return copy;
+  }
+
+  async function save() {
+    const html = `<!doctype html>\n${cleanCopy(root).outerHTML}\n`;
+    const name = decodeURIComponent(location.pathname.split('/').pop() || 'deck.html');
+    const blob = new Blob([html], { type: 'text/html' });
+    try {
+      if (window.showSaveFilePicker) {
+        const file = await showSaveFilePicker({ suggestedName: name, types: [{ accept: { 'text/html': ['.html'] } }] });
+        const stream = await file.createWritable();
+        await stream.write(blob);
+        await stream.close();
+      } else {
+        const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }
+      state.dirty = false;
+      say('');
+    } catch (error) {
+      if (error.name !== 'AbortError') say(error.message);
+    }
+  }
+
+  function requests() {
+    const list = all().filter((s) => s.dataset.request);
+    return list.length ? `${t.intro} (${decodeURIComponent(location.pathname.split('/').pop())}):\n${list.map((s) => `- #${s.id} «${titleOf(s)}»: ${s.dataset.request}`).join('\n')}` : '';
+  }
+
+  function presenter() {
+    state.popup = window.open('', 'deck-presenter', 'width=900,height=640');
+    if (!state.popup) return say(t.popup);
+    state.started ??= Date.now();
+    const d = state.popup.document;
+    d.body.innerHTML = '';
+    d.title = t.presenter;
+    const style = d.createElement('style');
+    style.textContent = 'body{margin:0;padding:32px;background:#1b1c1d;color:#f4f4f2;font:22px/1.5 system-ui,sans-serif}header{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:#c9c9c6}h1{font-size:28px;margin:24px 0}main{white-space:pre-line;max-width:65ch}footer{margin-top:40px;color:#c9c9c6}';
+    d.head.append(style);
+    for (const tag of ['header', 'h1', 'main', 'footer']) d.body.append(d.createElement(tag));
+    d.querySelector('header').append(d.createElement('span'), d.createElement('span'));
+    d.onkeydown = keys;
+    clearInterval(state.clock);
+    state.clock = setInterval(() => (state.popup.closed ? clearInterval(state.clock) : tick()), 1000);
+    renderPresenter();
+  }
+  function tick() {
+    const s = Math.floor((Date.now() - state.started) / 1000);
+    state.popup.document.querySelector('header span').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+  function renderPresenter() {
+    if (!state.popup || state.popup.closed) return;
+    const d = state.popup.document;
+    const slides = shown();
+    d.querySelector('header span:last-child').textContent = `${state.at + 1} ${t.of} ${slides.length}`;
+    d.querySelector('h1').textContent = titleOf(slides[state.at]);
+    d.querySelector('main').textContent = notesOf(slides[state.at]) || t.noNotes;
+    d.querySelector('footer').textContent = slides[state.at + 1] ? `${t.nextSlide}: ${titleOf(slides[state.at + 1])}` : t.last;
+    tick();
+  }
+
+  const actions = {
+    prev: () => go(state.at - 1),
+    next: () => go(state.at + 1),
+    overview: () => {
+      const slide = current();
+      state.mode = state.mode === 'overview' ? 'stage' : 'overview';
+      go(Math.max(0, shown().indexOf(slide)));
+      slide?.scrollIntoView({ block: 'center' });
+    },
+    edit: () => {
+      const slide = current();
+      state.editing = !state.editing;
+      $('[data-panel="ask"]').hidden = true;
+      go(Math.max(0, shown().indexOf(slide)));
+    },
+    notes: () => {
+      state.notes = !state.notes;
+      render();
+    },
+    presenter,
+    full: () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()),
+    print: () => window.print(),
+    duplicate: () => change(() => {
+      const copy = cleanCopy(current());
+      copy.id = freeId(copy.id || 'slide');
+      current().after(copy);
+      state.at++;
+    }),
+    remove: () => all().length > 1 && change(() => current().remove()),
+    up: () => state.at > 0 && change(() => {
+      const slide = current();
+      shown()[state.at - 1].before(slide);
+      state.at--;
+    }),
+    down: () => state.at < shown().length - 1 && change(() => {
+      const slide = current();
+      shown()[state.at + 1].after(slide);
+      state.at++;
+    }),
+    hide: () => change(() => current().toggleAttribute('data-hidden')),
+    removeItem: () => {
+      const el = state.picked;
+      if (!el) return;
+      const path = [];
+      for (let n = el; n !== deck; n = n.parentElement) path.unshift([...n.parentElement.children].indexOf(n));
+      change(() => path.reduce((n, i) => n.children[i], deck).remove());
+    },
+    undo: () => {
+      if (!state.undo.length) return;
+      deck.innerHTML = state.undo.pop();
+      touched();
+      render();
+    },
+    ask: () => {
+      const panel = $('[data-panel="ask"]');
+      panel.hidden = !panel.hidden;
+      button('ask').setAttribute('aria-pressed', !panel.hidden);
+      if (!panel.hidden) {
+        panel.elements.request.value = current().dataset.request ?? '';
+        panel.elements.request.focus();
+      }
+      layout();
+    },
+    copy: async () => {
+      const text = requests();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        say(t.copied);
+      } catch (error) {
+        say(error.message);
+      }
+    },
+    save,
+  };
+
+  function keys(event) {
+    const typing = event.composedPath?.().some((n) => n.isContentEditable || /^(?:TEXTAREA|INPUT)$/.test(n.tagName ?? ''));
+    if (event.key === 'Escape') {
+      event.target?.blur?.();
+      if (state.mode === 'overview') actions.overview();
+      return;
+    }
+    if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+    const onButton = event.composedPath?.()[0]?.tagName === 'BUTTON';
+    if (onButton && (event.key === ' ' || event.key === 'Enter')) return;
+    const map = { ArrowRight: 'next', PageDown: 'next', ' ': 'next', ArrowLeft: 'prev', PageUp: 'prev', g: 'overview', e: 'edit', n: 'notes', p: 'presenter', f: 'full' };
+    if (event.key === 'Home') go(0);
+    else if (event.key === 'End') go(shown().length - 1);
+    else if (event.key === 'Enter' && state.mode === 'overview') actions.overview();
+    else if (map[event.key]) actions[map[event.key]]();
+    else return;
+    event.preventDefault();
+  }
+
+  ui.addEventListener('click', (event) => {
+    const name = event.target.closest?.('[data-do]')?.dataset.do;
+    if (name) actions[name]();
+  });
+  ui.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = event.target.elements.request.value.trim();
+    if (text) current().dataset.request = text;
+    else current().removeAttribute('data-request');
+    touched();
+    actions.ask();
+  });
+  deck.addEventListener('click', (event) => {
+    const slide = event.target.closest('.slide');
+    if (!slide) return;
+    if (state.mode === 'overview') {
+      state.at = shown().indexOf(slide);
+      return actions.overview();
+    }
+    if (state.editing) pick(event.target === slide ? null : event.target.closest('[data-block], figure, img, svg, table, ul, ol, dl, h1, h2, h3, p, blockquote'));
+  });
+  deck.addEventListener('input', touched);
+  $('[data-panel="notes"]').addEventListener('input', (event) => {
+    let notes = current().querySelector(':scope > .notes');
+    if (!notes) {
+      notes = Object.assign(document.createElement('aside'), { className: 'notes' });
+      current().append(notes);
+    }
+    notes.textContent = event.target.innerText;
+    touched();
+  });
+  // Pasted text arrives without the format of its origin.
+  deck.addEventListener('paste', (event) => {
+    if (!event.target.isContentEditable && !event.target.parentElement?.isContentEditable) return;
+    event.preventDefault();
+    document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  });
+  let touchX = null;
+  deck.addEventListener('touchstart', (event) => (touchX = event.touches.length === 1 ? event.touches[0].clientX : null), { passive: true });
+  deck.addEventListener('touchend', (event) => {
+    if (touchX === null || state.mode !== 'stage' || state.editing) return;
+    const moved = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(moved) > 50) go(state.at + (moved < 0 ? 1 : -1));
+  });
+  addEventListener('keydown', keys);
+  addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', () => {
+    host.toggleAttribute('data-quiet', !!document.fullscreenElement);
+    layout();
+  });
+  addEventListener('beforeunload', (event) => state.dirty && event.preventDefault());
+  const toHash = () => {
+    const at = shown().findIndex((s) => `#${s.id}` === decodeURIComponent(location.hash));
+    if (at >= 0 && at !== state.at) go(at);
+  };
+  addEventListener('hashchange', toHash);
+
+  document.head.append(sheet);
+  document.body.append(host);
+  render();
+  toHash();
+})();
+</script>
+</body>
+</html>
